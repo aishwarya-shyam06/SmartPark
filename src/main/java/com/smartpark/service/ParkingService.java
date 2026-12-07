@@ -24,6 +24,20 @@ public class ParkingService {
 
     public String parkVehicle(String vehicleNumber){
 
+        if (vehicleNumber == null || vehicleNumber.isBlank()){
+            return "Vehicle number cannot be empty.";
+        }
+
+        if (!vehicleNumber.matches("^[A-Z]{2}[0-9]{2}[A-Z]{1,2}[0-9]{4}$")){
+            return "Invalid vehicle number format.";
+        }
+
+        for (ParkingSlot slot : parkingSlots){
+            if (slot.isOccupied() && vehicleNumber.equalsIgnoreCase(slot.getVehicleNumber())){
+                return "This vehicle is already parked.";
+            }
+        }
+
         for (ParkingSlot slot : parkingSlots){
             if (!slot.isOccupied()){
                 slot.setOccupied(true);
@@ -35,6 +49,14 @@ public class ParkingService {
         return "Sorry, no parking slot available.";
     }
     public String releaseVehicle(String vehicleNumber){
+
+        if (vehicleNumber == null || vehicleNumber.isBlank()){
+            return "Vehicle number cannot be empty.";
+        }
+
+        if (!vehicleNumber.matches("^[A-Z]{2}[0-9]{2}[A-Z]{1,2}[0-9]{4}$")){
+            return "Invalid vehicle number format.";
+        }
 
         for (ParkingSlot slot : parkingSlots){
 
