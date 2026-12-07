@@ -1,5 +1,6 @@
 package com.smartpark.controller;
 
+import com.smartpark.model.ParkingHistory;
 import com.smartpark.model.ParkingSlot;
 import com.smartpark.service.ParkingService;
 import org.springframework.web.bind.annotation.*;
@@ -33,5 +34,15 @@ public class ParkingController {
     @PostMapping("/api/parking/release")
     public String releaseVehicle(@RequestParam String vehicleNumber){
         return parkingService.releaseVehicle(vehicleNumber);
+    }
+
+    @GetMapping("/api/parking/history")
+    public List<ParkingHistory> getAllHistory(){
+        return parkingService.getAllHistory();
+    }
+
+    @GetMapping("/api/parking/history/{vehicleNumber}")
+    public List<ParkingHistory> getHistoryByVehicleNumber(@PathVariable String vehicleNumber){
+        return parkingService.getHistoryByVehicleNumber(vehicleNumber);
     }
 }

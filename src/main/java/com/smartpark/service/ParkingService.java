@@ -2,19 +2,24 @@
 package com.smartpark.service;
 
 import com.smartpark.model.ParkingSlot;
+import com.smartpark.model.ParkingHistory;
 import com.smartpark.repository.ParkingSlotRepository;
+import com.smartpark.repository.ParkingHistoryRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
 public class ParkingService implements CommandLineRunner {
 
     private final ParkingSlotRepository repository;
+    private final ParkingHistoryRepository historyRepository;
 
-    public ParkingService(ParkingSlotRepository repository) {
+    public ParkingService(ParkingSlotRepository repository, ParkingHistoryRepository historyRepository) {
         this.repository = repository;
+        this.historyRepository = historyRepository;
     }
 
     @Override
@@ -62,6 +67,14 @@ public class ParkingService implements CommandLineRunner {
 
                 repository.save(slot);
 
+                ParkingHistory history = new ParkingHistory(
+                        vehicleNumber,
+                        slot.getSlotId(),
+                        LocalDateTime.now()
+                );
+
+                historyRepository.save(history);
+
                 return "Vehicle " + vehicleNumber +
                         " parked successfully in slot " + slot.getSlotId();
             }
@@ -92,11 +105,28 @@ public class ParkingService implements CommandLineRunner {
 
                 repository.save(slot);
 
+                List<ParkingHistory> histories =
+                        historyRepository.findByVehicleNumber(vehicleNumber);
+
+                for (ParkingHistory history : histories) {
+                    if (history.getExitTime() == null) {
+                        history.setExitTime(LocalDateTime.now());
+                        historyRepository.save(history);
+                        break;
+                    }
+                }
+
                 return "Vehicle " + vehicleNumber +
                         " released successfully from slot " + slot.getSlotId();
             }
         }
 
         return "Vehicle not found in parking.";
+    }
+    public List<ParkingHistory> getAllHistory(){
+        return historyRepository.findAll();
+    }
+    public List<ParkingHistory> getHistoryByVehicleNumber(String vehicleNumber){
+        return historyRepository.findByVehicleNumber(vehicleNumber);
     }
 }
