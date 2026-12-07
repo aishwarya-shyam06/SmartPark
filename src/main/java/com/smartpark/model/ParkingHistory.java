@@ -17,6 +17,7 @@ public class ParkingHistory {
     private String slotId;
     private LocalDateTime entryTime;
     private LocalDateTime exitTime;
+    private Double parkingFee;
 
     public ParkingHistory(){
     }
@@ -42,7 +43,13 @@ public class ParkingHistory {
     public LocalDateTime getExitTime(){
         return exitTime;
     }
+    public Double getParkingFee(){
+        return parkingFee;
+    }
     public void setExitTime(LocalDateTime exitTime){
         this.exitTime = exitTime;
+    }
+    public void setParkingFee(Double parkingFee){
+        this.parkingFee = parkingFee;
     }
 }

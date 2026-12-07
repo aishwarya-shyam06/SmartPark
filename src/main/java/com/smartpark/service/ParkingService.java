@@ -39,6 +39,18 @@ public class ParkingService implements CommandLineRunner {
     public List<ParkingSlot> getAllSlots() {
         return repository.findAll();
     }
+    public long getAvailableSlots() {
+        return repository.findAll().stream().filter(slot -> !slot.isOccupied()).count();
+    }
+    public long getOccupiedSlots() {
+        return repository.findAll()
+                .stream()
+                .filter(ParkingSlot::isOccupied)
+                .count();
+    }
+    public long getTotalSlots() {
+        return repository.count();
+    }
 
     public String parkVehicle(String vehicleNumber) {
 
@@ -110,9 +122,51 @@ public class ParkingService implements CommandLineRunner {
 
                 for (ParkingHistory history : histories) {
                     if (history.getExitTime() == null) {
-                        history.setExitTime(LocalDateTime.now());
+
+                        LocalDateTime exitTime = LocalDateTime.now();
+
+                        history.setExitTime(exitTime);
+
+                        java.time.Duration duration = java.time.Duration.between(history.getEntryTime(), exitTime);
+
+                        long totalSeconds = duration.getSeconds();
+
+                        long hours = totalSeconds / 3600;
+                        long minutes = (totalSeconds % 3600) / 60;
+                        long seconds = totalSeconds % 60;
+
+                        String parkingDuration = "";
+
+                        if (hours > 0) {
+                            parkingDuration += hours + " hour(s) ";
+                        }
+
+                        if (minutes > 0) {
+                            parkingDuration += minutes + " minute(s) ";
+                        }
+
+                        if (seconds > 0 || totalSeconds == 0) {
+                            parkingDuration += seconds + " second(s)";
+                        }
+
+                        parkingDuration = parkingDuration.trim();
+
+                        long hoursParked = (long) Math.ceil(totalSeconds / 3600.0);
+
+                        if (hoursParked == 0) {
+                            hoursParked = 1;
+                        }
+
+                        double parkingFee = hoursParked * 20.0;
+
+                        history.setParkingFee(parkingFee);
+
                         historyRepository.save(history);
-                        break;
+
+                        return "Vehicle " + vehicleNumber +
+                                " released successfully from slot " + slot.getSlotId() +
+                                ". Parking duration: " + parkingDuration +
+                                ". Parking fee: Rs. " + parkingFee;
                     }
                 }
 

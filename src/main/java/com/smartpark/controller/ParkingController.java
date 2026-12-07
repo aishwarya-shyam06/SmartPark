@@ -6,6 +6,8 @@ import com.smartpark.service.ParkingService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
+import java.util.LinkedHashMap;
 
 @RestController
 public class ParkingController {
@@ -24,6 +26,17 @@ public class ParkingController {
     @GetMapping("/api/parking/slots")
     public List<ParkingSlot> getAllSlots(){
         return parkingService.getAllSlots();
+    }
+
+    @GetMapping("/api/parking/summary")
+    public Map<String, Long> getParkingSummary(){
+        Map<String, Long> summary = new LinkedHashMap<>();
+
+        summary.put("totalSlots", parkingService.getTotalSlots());
+        summary.put("availableSlots", parkingService.getAvailableSlots());
+        summary.put("occupiedSlots", parkingService.getOccupiedSlots());
+
+        return summary;
     }
 
     @PostMapping("/api/parking/park")
