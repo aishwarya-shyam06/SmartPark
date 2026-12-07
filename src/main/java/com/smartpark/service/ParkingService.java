@@ -1,73 +1,102 @@
+
 package com.smartpark.service;
 
 import com.smartpark.model.ParkingSlot;
+import com.smartpark.repository.ParkingSlotRepository;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class ParkingService {
-    private final List<ParkingSlot> parkingSlots = new ArrayList<>();
+public class ParkingService implements CommandLineRunner {
 
-    public ParkingService(){
-        parkingSlots.add(new ParkingSlot("P1"));
-        parkingSlots.add(new ParkingSlot("P2"));
-        parkingSlots.add(new ParkingSlot("P3"));
-        parkingSlots.add(new ParkingSlot("P4"));
-        parkingSlots.add(new ParkingSlot("P5"));
+    private final ParkingSlotRepository repository;
+
+    public ParkingService(ParkingSlotRepository repository) {
+        this.repository = repository;
     }
 
-    public List<ParkingSlot> getAllSlots(){
-        return parkingSlots;
+    @Override
+    public void run(String... args) {
+
+        if (repository.count() == 0) {
+            repository.saveAll(List.of(
+                    new ParkingSlot("P1"),
+                    new ParkingSlot("P2"),
+                    new ParkingSlot("P3"),
+                    new ParkingSlot("P4"),
+                    new ParkingSlot("P5")
+            ));
+        }
     }
 
-    public String parkVehicle(String vehicleNumber){
+    public List<ParkingSlot> getAllSlots() {
+        return repository.findAll();
+    }
 
-        if (vehicleNumber == null || vehicleNumber.isBlank()){
+    public String parkVehicle(String vehicleNumber) {
+
+        if (vehicleNumber == null || vehicleNumber.isBlank()) {
             return "Vehicle number cannot be empty.";
         }
 
-        if (!vehicleNumber.matches("^[A-Z]{2}[0-9]{2}[A-Z]{1,2}[0-9]{4}$")){
+        if (!vehicleNumber.matches("^[A-Z]{2}[0-9]{2}[A-Z]{1,2}[0-9]{4}$")) {
             return "Invalid vehicle number format.";
         }
 
-        for (ParkingSlot slot : parkingSlots){
-            if (slot.isOccupied() && vehicleNumber.equalsIgnoreCase(slot.getVehicleNumber())){
+        List<ParkingSlot> parkingSlots = repository.findAll();
+
+        for (ParkingSlot slot : parkingSlots) {
+            if (slot.isOccupied() &&
+                    vehicleNumber.equalsIgnoreCase(slot.getVehicleNumber())) {
                 return "This vehicle is already parked.";
             }
         }
 
-        for (ParkingSlot slot : parkingSlots){
-            if (!slot.isOccupied()){
+        for (ParkingSlot slot : parkingSlots) {
+            if (!slot.isOccupied()) {
+
                 slot.setOccupied(true);
                 slot.setVehicleNumber(vehicleNumber);
 
-                return "Vehicle" + vehicleNumber + "parked successfully in slot" + slot.getSlotId();
+                repository.save(slot);
+
+                return "Vehicle " + vehicleNumber +
+                        " parked successfully in slot " + slot.getSlotId();
             }
         }
+
         return "Sorry, no parking slot available.";
     }
-    public String releaseVehicle(String vehicleNumber){
 
-        if (vehicleNumber == null || vehicleNumber.isBlank()){
+    public String releaseVehicle(String vehicleNumber) {
+
+        if (vehicleNumber == null || vehicleNumber.isBlank()) {
             return "Vehicle number cannot be empty.";
         }
 
-        if (!vehicleNumber.matches("^[A-Z]{2}[0-9]{2}[A-Z]{1,2}[0-9]{4}$")){
+        if (!vehicleNumber.matches("^[A-Z]{2}[0-9]{2}[A-Z]{1,2}[0-9]{4}$")) {
             return "Invalid vehicle number format.";
         }
 
-        for (ParkingSlot slot : parkingSlots){
+        List<ParkingSlot> parkingSlots = repository.findAll();
 
-            if (slot.isOccupied()&&vehicleNumber.equals(slot.getVehicleNumber())){
+        for (ParkingSlot slot : parkingSlots) {
+
+            if (slot.isOccupied() &&
+                    vehicleNumber.equalsIgnoreCase(slot.getVehicleNumber())) {
 
                 slot.setOccupied(false);
                 slot.setVehicleNumber(null);
 
-                return "Vehicle" + vehicleNumber + "released successfully from slot" + slot.getSlotId();
+                repository.save(slot);
+
+                return "Vehicle " + vehicleNumber +
+                        " released successfully from slot " + slot.getSlotId();
             }
         }
+
         return "Vehicle not found in parking.";
     }
 }
