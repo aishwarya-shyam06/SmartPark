@@ -1,8 +1,12 @@
 package com.smartpark;
 
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
 public class SmartParkApplication {
+
     public static void main(String[] args){
-        System.out.println("Welcome to SmartPark");
-        System.out.println("Java 25 is working successfully.");
+        SpringApplication.run(SmartParkApplication.class, args);
     }
 }
