@@ -1,0 +1,539 @@
+
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #263445;
+}
+
+/* Main Layout */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: #142b49;
+    color: white;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px 40px;
+}
+
+.logo i {
+    font-size: 30px;
+    color: #55a6ff;
+}
+
+.logo h2 {
+    color: white;
+    font-size: 23px;
+    margin: 0;
+}
+
+.menu-heading {
+    color: #91a5bf;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    padding: 0 12px;
+    margin-bottom: 15px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 13px;
+    color: #c5d2e2;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.nav-link i {
+    width: 20px;
+    text-align: center;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #246bc1;
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px 10px 0;
+    border-top: 1px solid #30445e;
+    color: #aabbd0;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px 35px;
+}
+
+/* Topbar */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.topbar h2 {
+    font-size: 26px;
+    color: #183657;
+    margin-bottom: 7px;
+}
+
+.topbar p {
+    color: #8492a6;
+    font-size: 14px;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 11px 17px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.admin-profile i {
+    font-size: 25px;
+    color: #246bc1;
+}
+
+/* Sections */
+section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 13px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    color: #183657;
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    color: #8a98aa;
+    font-size: 13px;
+}
+
+/* Summary Cards */
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 24px 20px;
+    border-radius: 12px;
+    transition: 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(0,0,0,0.07);
+}
+
+.card-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.card h3 {
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.card p {
+    font-size: 29px;
+    font-weight: bold;
+}
+
+.total-card {
+    background: #edf4ff;
+}
+
+.total-card .card-icon {
+    background: #d8e8ff;
+    color: #246bc1;
+}
+
+.total-card h3 {
+    color: #536d91;
+}
+
+.total-card p {
+    color: #246bc1;
+}
+
+.available-card {
+    background: #eaf8f0;
+}
+
+.available-card .card-icon {
+    background: #d1f0df;
+    color: #159451;
+}
+
+.available-card h3 {
+    color: #53866a;
+}
+
+.available-card p {
+    color: #159451;
+}
+
+.occupied-card {
+    background: #fff0f0;
+}
+
+.occupied-card .card-icon {
+    background: #ffdddd;
+    color: #d44848;
+}
+
+.occupied-card h3 {
+    color: #9e6969;
+}
+
+.occupied-card p {
+    color: #d44848;
+}
+
+/* Parking Slots */
+#parkingSlots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+}
+
+.slot {
+    padding: 25px 15px;
+    border-radius: 11px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    border: 1px solid transparent;
+    transition: 0.2s ease;
+}
+
+.slot:hover {
+    transform: translateY(-4px);
+}
+
+.available {
+    background: #e7f7ed;
+    color: #188348;
+    border-color: #c4ebd1;
+}
+
+.occupied {
+    background: #fff0f0;
+    color: #c03939;
+    border-color: #f3cccc;
+}
+
+/* Vehicle Management */
+.vehicle-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+input {
+    padding: 14px 16px;
+    width: 280px;
+    border: 1px solid #d5deea;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #246bc1;
+    box-shadow: 0 0 0 3px rgba(36,107,193,0.1);
+}
+
+button {
+    padding: 14px 20px;
+    background: #246bc1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    background: #174e91;
+}
+
+.release-btn {
+    background: #e45a5a;
+}
+
+.release-btn:hover {
+    background: #c83d3d;
+}
+
+#message {
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Parking History */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+th, td {
+    padding: 15px 13px;
+    border-bottom: 1px solid #e8edf4;
+    text-align: left;
+    white-space: nowrap;
+}
+
+th {
+    background: #f1f5fb;
+    color: #29496e;
+}
+
+tr:hover {
+    background: #f7faff;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #94a0af;
+    font-size: 12px;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .sidebar {
+        width: 210px;
+    }
+
+    .main-content {
+        padding: 25px 20px;
+    }
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .logo {
+        padding-bottom: 20px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .nav-link {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        padding: 20px 14px;
+    }
+
+    .topbar {
+        gap: 12px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    .vehicle-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    input,
+    button {
+        width: 100%;
+    }
+}
+
+/* Improved Parking Slot Design */
+.slot {
+    min-height: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.slot i {
+    font-size: 28px;
+}
+
+.available i {
+    color: #159451;
+}
+
+.occupied i {
+    color: #d44848;
+}/* Improved Parking Slot Design */
+ .slot {
+     min-height: 110px;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     gap: 10px;
+     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+ }
+
+ .slot i {
+     font-size: 28px;
+ }
+
+ .available i {
+     color: #159451;
+ }
+
+ .occupied i {
+     color: #d44848;
+ }
+
+ .currently-parked {
+     color: #159451;
+     font-weight: bold;
+ }
+
+ .parking-fee {
+     color: #246bc1;
+     font-weight: bold;
+ }
+ /* Currently Parked Status */
+ #parkingHistory td.currently-parked {
+     color: #087a40 !important;
+     background: #d1f5df !important;
+     font-weight: bold;
+     border-radius: 6px;
+ }
+
+ /* Parking Slot Colors and Icons */
+ #parkingSlots .slot {
+     min-height: 120px;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     gap: 10px;
+ }
+
+ #parkingSlots .slot i {
+     display: block;
+     font-size: 28px;
+ }
+
+ #parkingSlots .slot.available {
+     background: #e7f7ed !important;
+     color: #188348 !important;
+     border: 1px solid #c4ebd1;
+ }
+
+ #parkingSlots .slot.occupied {
+     background: #fff0f0 !important;
+     color: #c03939 !important;
+     border: 1px solid #f3cccc;
+ }
+
+ #parkingHistory td.currently-parked {
+     background-color: #d1f5df !important;
+     color: #087a40 !important;
+     font-weight: bold;
+     border-radius: 6px;
+     padding: 10px 14px;
+ }
