@@ -141,6 +141,7 @@
             <p id="message"></p>
         </section>
 
+
         <!-- Parking History -->
         <section class="history-section" id="history">
             <div class="section-heading">
@@ -148,8 +149,23 @@
                 <p>View previous parking records</p>
             </div>
 
+            <!-- Search and Filter -->
+            <div class="history-search">
+                <input
+                        type="text"
+                        id="historySearch"
+                        placeholder="Search by vehicle number..."
+                        oninput="filterParkingHistory()"
+                >
+
+                <button onclick="clearHistorySearch()" class="release-btn">
+                    <i class="fas fa-times"></i> Clear
+                </button>
+            </div>
+
             <div class="table-container" id="parkingHistory"></div>
         </section>
+
 
         <footer>
             <p>© 2026 SmartPark. Smart Parking Management System.</p>

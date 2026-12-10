@@ -1,4 +1,4 @@
-
+let allParkingHistory = [];
 // Load parking summary
 async function loadParkingSummary() {
     const response = await fetch("/api/parking/summary");
@@ -126,13 +126,24 @@ function formatDateTime(dateTime) {
     });
 }
 
+
 // Load parking history
 async function loadParkingHistory() {
     const response = await fetch("/api/parking/history");
-    const history = await response.json();
+    allParkingHistory = await response.json();
 
+    displayParkingHistory(allParkingHistory);
+}
+
+// Display parking history
+function displayParkingHistory(history) {
     const container = document.getElementById("parkingHistory");
     container.innerHTML = "";
+
+    if (history.length === 0) {
+        container.textContent = "No parking records found.";
+        return;
+    }
 
     const table = document.createElement("table");
 
@@ -187,6 +198,27 @@ async function loadParkingHistory() {
 
     container.appendChild(table);
 }
+
+// Search parking history by vehicle number
+function filterParkingHistory() {
+    const searchValue = document
+        .getElementById("historySearch")
+        .value.trim()
+        .toUpperCase();
+
+    const filteredHistory = allParkingHistory.filter(record =>
+        record.vehicleNumber.toUpperCase().includes(searchValue)
+    );
+
+    displayParkingHistory(filteredHistory);
+}
+
+// Clear parking history search
+function clearHistorySearch() {
+    document.getElementById("historySearch").value = "";
+    displayParkingHistory(allParkingHistory);
+}
+
 
 // Refresh all dashboard sections
 async function refreshDashboard() {
